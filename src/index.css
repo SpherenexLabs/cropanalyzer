@@ -1,0 +1,106 @@
+:root {
+  --page: #f7f2df;
+  --page-alt: #edf7e7;
+  --panel: rgba(255, 253, 247, 0.84);
+  --border: rgba(128, 148, 103, 0.24);
+  --text: #4d5b43;
+  --text-strong: #22311f;
+  --muted: #6f7f62;
+  --accent: #f2b705;
+  --accent-strong: #3e6b2f;
+  --shadow: 0 24px 48px rgba(92, 106, 69, 0.12);
+  --sans: 'Aptos', 'Segoe UI', 'Trebuchet MS', sans-serif;
+  --heading: 'Aptos Display', 'Georgia', 'Times New Roman', serif;
+  --mono: 'Consolas', 'Liberation Mono', monospace;
+
+  font-family: var(--sans);
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(242, 183, 5, 0.24), transparent 28%),
+    radial-gradient(circle at top right, rgba(62, 142, 65, 0.12), transparent 22%),
+    linear-gradient(180deg, var(--page), var(--page-alt));
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  opacity: 0.25;
+}
+
+#root {
+  position: relative;
+  width: min(1400px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 36px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 4vw, 4.9rem);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2vw, 2.1rem);
+  line-height: 1.05;
+}
+
+h3 {
+  font-size: 1.08rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@media (max-width: 760px) {
+  #root {
+    width: min(100% - 18px, 100%);
+    padding: 16px 0 28px;
+  }
+}
